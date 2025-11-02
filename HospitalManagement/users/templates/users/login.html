@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+</head>
+<body>
+
+   
+
+
+
+    {% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 400px; margin-top: 60px;">
+
+    <h2 style="text-align: center;">Login</h2>
+    <hr>
+
+    
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags == 'error' %}
+                <div style="color: red; margin-bottom: 10px;">
+                    {{ message }}
+                </div>
+            {% else %}
+                <div style="color: green; margin-bottom: 10px;">
+                    {{ message }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px;">
+            <label for="username" style="display: block;">Username</label>
+            <input type="text" name="username" id="username"
+                   style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+                   required>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="password" style="display: block;">Password</label>
+            <input type="password" name="password" id="password"
+                   style="width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc;"
+                   required>
+        </div>
+
+        <div style="text-align: center;">
+            <button type="submit" style="
+                background-color: #007bff;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+            ">
+                Login
+            </button>
+        </div>
+    </form>
+
+    <p style="text-align:center; margin-top:15px;">
+        Don’t have an account?
+        <a href="{% url 'register_patient' %}">Register as Patient</a> |
+        <a href="{% url 'register_doctor' %}">Register as Doctor</a>
+    </p>
+</div>
+{% endblock %}
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System </title>
+</head>
+<body>
+
+   
+    
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 500px; margin-top: 40px;">
+    <h2 style="text-align: center;">Register</h2>
+    <hr>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags == 'error' %}
+                <div style="color: red; margin-bottom: 10px;">
+                    {{ message }}
+                </div>
+            {% else %}
+                <div style="color: green; margin-bottom: 10px;">
+                    {{ message }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div style="text-align: center;">
+            <button type="submit" style="
+                background-color: #007bff;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                cursor: pointer;
+            ">
+                Register
+            </button>
+        </div>
+    </form>
+
+    <p style="text-align:center; margin-top:15px;">
+        Already have an account? <a href="{% url 'login' %}">Login here</a>
+    </p>
+</div>
+{% endblock %}
+  
+
+
+</body>
+</html>

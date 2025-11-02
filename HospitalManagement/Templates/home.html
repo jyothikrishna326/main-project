@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: #0d6efd;
+        }
+
+        .navbar-brand, .nav-link {
+            color: #fff !important;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(13, 110, 253, 0.7), rgba(13, 110, 253, 0.7)), 
+                        url('https://images.unsplash.com/photo-1588776814546-ec7d3e98b7c7?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            font-size: 3rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+        }
+
+        .btn-register {
+            background-color: #ffc107;
+            color: #000;
+            font-weight: 600;
+            border-radius: 30px;
+            padding: 12px 30px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-register:hover {
+            background-color: #e0a800;
+            color: white;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        footer {
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🏥 MyHospital</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Patients</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Appointments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to MyHospital</h1>
+            <p>Providing compassionate care and cutting-edge medical services for everyone.</p>
+            
+            
+            <a href="{% url 'patient_register'%}" class="btn btn-register btn-lg mt-4">
+                🧾 Patient Register
+            </a>
+        </div>
+    </section>
+
+    
+    <section class="container my-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Our Services</h2>
+            <p class="text-muted">We offer a wide range of healthcare services.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h5 class="fw-bold">👨‍⚕ Expert Doctors</h5>
+                    <p>Our team of skilled doctors ensures quality healthcare for all patients.</p>
+                </div>
+               
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h5 class="fw-bold">🏥 Modern Facilities</h5>
+                    <p>Equipped with the latest technology to ensure accurate diagnosis and treatment.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h5 class="fw-bold">💊 Pharmacy Support</h5>
+                    <p>Our in-house pharmacy provides quick and easy access to medications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <p class="mb-0">&copy; 2025 MyHospital | Designed with ❤ by Django Developers</p>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
