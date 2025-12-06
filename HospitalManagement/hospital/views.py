@@ -76,3 +76,7 @@ def create_appointment(request):
     else:
         form = AppointmentForm()
     return render(request, 'hospital/appointment_form.html', {'form': form})
+
+def appointment_form(request):
+    doctor = request.GET.get("doctor") 
+    return render(request, "appointment_form.html", {"doctor": doctor})

@@ -1,70 +1,150 @@
-{% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book an Appointment</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background: linear-gradient(to right, #74ebd5, #ACB6E5);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-        }
-        .form-container {
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            padding: 2rem;
-            max-width: 600px;
-            margin: 4rem auto;
-        }
-        .form-container h2 {
-            color: #333;
-            text-align: center;
-            margin-bottom: 1.5rem;
-        }
-        .btn-primary {
-            background-color: #4e73df;
-            border: none;
-        }
-        .btn-primary:hover {
-            background-color: #2e59d9;
-        }
-        footer {
-            text-align: center;
-            margin-top: 3rem;
-            color: #555;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Booking Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 420px;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    
+    .availability {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .availability span {
+      padding: 10px 15px;
+      border: 1px solid #007bff;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #007bff;
+      background: white;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .availability span:hover {
+      background: #007bff;
+      color: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+  </style>
 </head>
+
 <body>
+  <div class="container">
+    <h2>Book Appointment</h2>
 
-    <div class="form-container">
-        <h2>Book an Appointment</h2>
-        <form method="POST" novalidate>
-            {% csrf_token %}
-            
-            {% for field in form %}
-            <div class="mb-3">
-                <label class="form-label fw-semibold">{{ field.label }}</label>
-                {{ field }}
-                {% if field.errors %}
-                    <div class="text-danger small">{{ field.errors|striptags }}</div>
-                {% endif %}
-            </div>
-            {% endfor %}
-            
-            <button type="submit" class="btn btn-primary w-100">Submit Appointment</button>
-        </form>
-    </div>
+    <form>
+      <label>Full Name</label>
+      <input type="text" name="fullname" placeholder="Enter your name" required />
 
-    <footer>
-        <p>&copy; {{ now|date:"Y" }} Hospital Management System</p>
-    </footer>
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required />
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+      <label>Select Date</label>
+      <input type="date" id="date" name="date" required />
+
+      <label>Select Time</label>
+      <div class="availability" id="timeslots"></div>
+
+      
+      <input type="hidden" id="time" name="time">
+
+      <button type="submit">Book Appointment</button>
+    </form>
+  </div>
+
+  <script>
+    
+    const timeSlots = [
+      "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM",
+      "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
+      "01:00 PM", "01:30 PM", "02:00 PM", "02:30 PM",
+      "03:00 PM", "03:30 PM", "04:00 PM"
+    ];
+
+    const slotContainer = document.getElementById("timeslots");
+
+    timeSlots.forEach(time => {
+      const span = document.createElement("span");
+      span.textContent = time;
+
+      span.onclick = () => {
+        
+        document.querySelectorAll(".availability span").forEach(s => {
+          s.style.background = "white";
+          s.style.color = "#007bff";
+        });
+
+        
+        span.style.background = "#007bff";
+        span.style.color = "white";
+
+        
+        document.getElementById("time").value = time;
+      };
+
+      slotContainer.appendChild(span);
+    });
+  </script>
 </body>
 </html>
